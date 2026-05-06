@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Campus Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;          /* min-height so it scrolls on small screens */
+            margin: 0;
+            padding: 1.5rem 1rem;
+            background: var(--bg-color);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            color: var(--text-main);
+            box-sizing: border-box;
+        }
+        
+        /* Animated Background Elements */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            animation: float 25s infinite alternate ease-in-out;
+            mix-blend-mode: screen;
+            opacity: 0.8;
+        }
+        body::before { 
+            background: rgba(139, 92, 246, 0.25);
+            top: -100px; left: -100px; 
+        }
+        body::after { 
+            background: rgba(6, 182, 212, 0.2);
+            bottom: -100px; right: -100px; 
+            animation-delay: -5s; 
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .login-container {
+            background: var(--card-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 3.5rem 3rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            color: white;
+        }
+
+        .login-logo {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+        }
+        
+        .login-logo-img {
+            height: 48px;
+            width: auto;
+            filter: drop-shadow(0 0 15px rgba(139, 92, 246, 0.6));
+        }
+
+        .login-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+
+        /* Animated Role Toggle */
+        .role-selector {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .role-slider {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 5px;
+            width: calc(50% - 5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .role-selector.is-teacher .role-slider,
+        .role-selector.is-signup .role-slider {
+            transform: translateX(100%);
+        }
+
+        .role-btn {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            padding: 0.85rem;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .role-btn.active {
+            color: white;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Form Inputs */
+        .login-form .form-group {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-form input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1rem;
+            color: white;
+            background: rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .login-form input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .login-form input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        /* Glow Button */
+        .login-btn {
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px -5px rgba(6, 182, 212, 0.6);
+        }
+
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-logo">
+            <div class="logo-mark login-logo-mark">
+                <svg width="40" height="40" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 2L4 7V16C4 22.6 9.4 28.6 16 30C22.6 28.6 28 22.6 28 16V7L16 2Z" fill="url(#shield_grad_login)"/>
+                    <path d="M11 15.5L14.5 19L21 12.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="shield_grad_login" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#8b5cf6"/>
+                            <stop offset="100%" stop-color="#06b6d4"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="logo-text">Campus<span class="logo-accent">Vault</span></span>
+        </div>
+        <p class="login-subtitle">Access your study materials</p>
+
+        <div class="role-selector" id="authToggle">
+            <div class="role-slider" id="authSlider"></div>
+            <button type="button" class="role-btn active" id="tabLogin">Login</button>
+            <button type="button" class="role-btn" id="tabSignup">Sign Up</button>
+        </div>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" required placeholder="Enter your username">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn btn-primary login-btn">Login</button>
+        </form>
+
+        <form id="signupForm" class="login-form" style="display: none;">
+            <div class="role-selector" id="roleSelector">
+                <div class="role-slider" id="roleSlider"></div>
+                <button type="button" class="role-btn active" id="btnStudent">Student</button>
+                <button type="button" class="role-btn" id="btnTeacher">Teacher</button>
+            </div>
+            <div class="form-group">
+                <label for="signupUsername">Username</label>
+                <input type="text" id="signupUsername" required placeholder="Choose a username">
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required placeholder="Create a password">
+            </div>
+            <button type="submit" class="btn btn-primary login-btn">Sign Up as <span id="signupRoleText">Student</span></button>
+        </form>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

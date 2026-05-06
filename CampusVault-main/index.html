@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Vault - Notes & Papers Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Animated Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-mark">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 2L4 7V16C4 22.6 9.4 28.6 16 30C22.6 28.6 28 22.6 28 16V7L16 2Z" fill="url(#shield_grad)"/>
+                        <path d="M11 15.5L14.5 19L21 12.5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="shield_grad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#8b5cf6"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">Campus<span class="logo-accent">Vault</span></span>
+            </div>
+            <div class="nav-actions" id="navActions">
+                <!-- User profile and Upload button will be injected here by app.js depending on role -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Announcement Banner -->
+        <div id="announcementBanner" style="display:none;"></div>
+
+        <!-- Admin Post Announcement Form (admin only, injected by JS) -->
+        <div id="announcementFormArea"></div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-card">
+                <div class="stat-icon purple"><i class="fa-solid fa-folder-open"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statFiles">0</span>
+                    <span class="stat-label">Total Materials</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon cyan"><i class="fa-solid fa-graduation-cap"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statSubjects">0</span>
+                    <span class="stat-label">Subjects</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green"><i class="fa-solid fa-shapes"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statCategories">0</span>
+                    <span class="stat-label">Categories</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon pink"><i class="fa-solid fa-users"></i></div>
+                <div class="stat-info">
+                    <span class="stat-number" id="statContributors">0</span>
+                    <span class="stat-label">Contributors</span>
+                </div>
+            </div>
+        </div>
+        <!-- Admin Dashboard Section -->
+        <section id="adminDashboard" class="admin-dashboard" style="display: none;">
+            <div class="section-header">
+                <h2>Pending User Approvals</h2>
+                <span id="pendingCount">0 requests</span>
+            </div>
+            <div class="table-container">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="adminEmptyState" style="display: none;">
+                    <i class="fa-solid fa-check-circle" style="color: var(--secondary);"></i>
+                    <h3>All caught up!</h3>
+                    <p>There are no pending signup requests right now.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Search Section -->
+        <section class="hero-search" id="heroSearchSection">
+            <h1>Find your study materials</h1>
+            <p>Access notes and previous year papers categorized just for you.</p>
+            <div class="search-bar-container">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search by subject, year, or topic...">
+                <span class="search-hint" id="searchHint">Press <kbd>/</kbd></span>
+            </div>
+            
+            <div id="heroActions" class="hero-actions">
+                <!-- Teacher Upload Button will be injected here -->
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="filters-section" id="filtersSection">
+            <div class="filters-container">
+                <select id="subjectFilter" class="filter-dropdown">
+                    <option value="">All Subjects</option>
+                    <!-- Options injected dynamically by app.js -->
+                </select>
+                <select id="yearFilter" class="filter-dropdown">
+                    <option value="">All Years</option>
+                    <!-- Options injected dynamically by app.js -->
+                </select>
+                <select id="typeFilter" class="filter-dropdown">
+                    <option value="">All Types</option>
+                    <option value="Notes">Notes</option>
+                    <option value="PYQs">PYQs</option>
+                    <option value="Books">Books</option>
+                    <option value="Lab Manuals">Lab Manuals</option>
+                    <option value="Assignments">Assignments</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Results Grid -->
+        <section class="results-section" id="resultsSection">
+            <div class="section-header">
+                <h2>Study Materials</h2>
+                <span id="resultCount">0 items found</span>
+            </div>
+            <div id="materialsGrid">
+                <!-- Items will be injected here via JS -->
+            </div>
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fa-solid fa-box-open"></i>
+                <h3>No materials found</h3>
+                <p>Try adjusting your search filters or upload a new document.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Material</h2>
+                <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="uploadForm" class="upload-form">
+                <div class="form-group">
+                    <label for="docTitle">Title</label>
+                    <input type="text" id="docTitle" required placeholder="e.g. Data Structures Midterm 2023">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="docSubject">Subject</label>
+                        <input type="text" id="docSubject" required placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="docYear">Year</label>
+                        <input type="text" id="docYear" required placeholder="e.g. 2nd Year">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="docType">Material Type</label>
+                    <input type="text" id="docType" list="typeOptions" required placeholder="Select or type new category...">
+                    <datalist id="typeOptions">
+                        <option value="Notes"></option>
+                        <option value="PYQs"></option>
+                        <option value="Books"></option>
+                        <option value="Lab Manuals"></option>
+                        <option value="Assignments"></option>
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="docDescription">Description <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+                    <textarea id="docDescription" rows="3" placeholder="Brief description of what this material covers..."></textarea>
+                </div>
+                <!-- Mock file upload -->
+                <div class="form-group file-upload-group">
+                    <label class="file-drop-area" id="fileDropArea">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span id="fileNameDisplay">Click to browse or drag file here</span>
+                        <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelUploadBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Material</h2>
+                <button class="close-modal" id="closeEditModalBtn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <form id="editForm" class="upload-form">
+                <input type="hidden" id="editMaterialId">
+                <div class="form-group">
+                    <label for="editDocTitle">Title</label>
+                    <input type="text" id="editDocTitle" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDocSubject">Subject</label>
+                        <input type="text" id="editDocSubject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDocYear">Year</label>
+                        <input type="text" id="editDocYear" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editDocType">Material Type</label>
+                    <input type="text" id="editDocType" list="typeOptions" required placeholder="Select or type new category...">
+                </div>
+                <div class="form-group">
+                    <label for="editDocDescription">Description <span style="color:var(--text-muted);font-weight:400;">(optional)</span></label>
+                    <textarea id="editDocDescription" rows="3" placeholder="Brief description of what this material covers..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle" id="chatToggleBtn" title="Open Discussion">
+            <i class="fa-solid fa-comments"></i>
+        </button>
+        
+        <div class="chat-window" id="chatWindow" style="display: none;">
+            <div class="chat-header">
+                <h3><i class="fa-regular fa-comments"></i> Campus Discussion</h3>
+                <button class="chat-close" id="chatCloseBtn"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <!-- Channel tabs -->
+            <div class="chat-channels" id="chatChannels">
+                <button class="channel-tab active" data-channel="General">💬 General</button>
+                <!-- More tabs injected by JS from subjects -->
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages injected via JS -->
+            </div>
+            <form class="chat-input-area" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Type a message..." required autocomplete="off">
+                <button type="submit" class="chat-send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PDF Preview Modal -->
+    <div class="modal-overlay" id="pdfModal">
+        <div class="modal-content pdf-modal-content">
+            <div class="modal-header">
+                <h2 id="pdfModalTitle">Document Preview</h2>
+                <div style="display:flex;gap:0.75rem;align-items:center;">
+                    <a id="pdfDownloadBtn" href="#" class="btn btn-primary" style="padding:0.5rem 1rem;font-size:0.85rem;" download>
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                    <button class="close-modal" id="closePdfModalBtn"><i class="fa-solid fa-times"></i></button>
+                </div>
+            </div>
+            <div class="pdf-viewer-container">
+                <iframe id="pdfFrame" src="" frameborder="0"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Custom Confirm Dialog -->
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3 id="confirmTitle">Are you sure?</h3>
+            <p id="confirmMessage">This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn btn-secondary" id="confirmCancel">Cancel</button>
+                <button class="btn" id="confirmOk" style="background:#ef4444; color:white;">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
